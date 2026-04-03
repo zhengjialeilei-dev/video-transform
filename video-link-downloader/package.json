@@ -1,0 +1,24 @@
+{
+  "name": "video-link-downloader",
+  "version": "1.0.0",
+  "description": "Download a video from a URL and save it as MP4.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "download": "node src/index.js",
+    "test:smoke": "node src/index.js --help"
+  },
+  "keywords": [
+    "video",
+    "download",
+    "yt-dlp",
+    "mp4"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "yt-dlp-wrap": "^2.3.12"
+  }
+}

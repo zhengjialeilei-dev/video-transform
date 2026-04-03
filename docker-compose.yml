@@ -1,0 +1,39 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    depends_on:
+      - redis
+    environment:
+      REDIS_URL: redis://redis:6379
+      DOWNLOAD_TMP_DIR: /tmp/video-downloads
+      JOB_FILE_TTL_SECONDS: 900
+      JOB_TIMEOUT_SECONDS: 900
+      RATE_LIMIT_WINDOW_SECONDS: 60
+      RATE_LIMIT_MAX_REQUESTS: 8
+      MAX_FILE_SIZE_MB: 250
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    depends_on:
+      - redis
+    environment:
+      REDIS_URL: redis://redis:6379
+      DOWNLOAD_TMP_DIR: /tmp/video-downloads
+      JOB_FILE_TTL_SECONDS: 900
+      JOB_TIMEOUT_SECONDS: 900
+      MAX_FILE_SIZE_MB: 250
+      WORKER_CONCURRENCY: 1
+    restart: unless-stopped
